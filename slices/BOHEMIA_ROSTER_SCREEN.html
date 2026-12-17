@@ -483,10 +483,10 @@ function esc(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c
 function saveBag(){ try{ localStorage.setItem(BAGKEY, JSON.stringify(S.bag)); }catch(e){} post('bag', {bag:S.bag.slice()}); }
 /* CLIMBING: what each man has earned, kept by name until the game's save holds it */
 var CKEY = 'bohemia.climb.v1';
-function saveClimb(){ var o = {}; S.crew.forEach(function(m){ o[m.name] = {xp:m.xp, level:m.level, points:m.points||0, perks:m.perks.slice(), stats:m.stats, gear:m.gear, hurt:m.hurt||null, mark:m.mark||null, marks:m.marks||null, dead:!!m.dead, rolls:m.rolls||[], tally:m.tally||null, taken:m.taken||undefined}; });   /* WORDS rule 316: his career tally rides in his own record */   /* STATS BACK ONE (ask row 1321): taken, his missing level-ups paid once (engine/bohemia_shelter_line.js owedLevels) */
+function saveClimb(){ var o = {}; S.crew.forEach(function(m){ o[m.name] = {xp:m.xp, level:m.level, points:m.points||0, perks:m.perks.slice(), stats:m.stats, gear:m.gear, hurt:m.hurt||null, mark:m.mark||null, marks:m.marks||null, dead:!!m.dead, rolls:m.rolls||[], tally:m.tally||null, taken:m.taken||undefined, thinBack:m.thinBack||undefined, stars:m.stars||undefined}; });   /* EXACT ONE: thinBack, the old hunger given back once; stars, his for life (MEASURED 12/17: a man whose stars the screen rolls by his place in the list got new ones when a man ahead of him left; the record never kept them) */   /* WORDS rule 316: his career tally rides in his own record */   /* STATS BACK ONE (ask row 1321): taken, his missing level-ups paid once (engine/bohemia_shelter_line.js owedLevels) */
   try{ localStorage.setItem(CKEY, JSON.stringify(o)); }catch(e){} handOver(); }   /* __WHO_YOU_HIRE_FIGHTS__: what he wears is the fight's too */
 function loadClimb(){ var o = {}; try{ o = JSON.parse(localStorage.getItem(CKEY)||'{}') || {}; }catch(e){}
-  S.crew.forEach(function(m){ var c = o[m.name] || (m.was && o[m.was]); if(!c) return;   /* RUN TWO __NO_MAN_WEARS_A_WOMANS_NAME__: a man renamed keeps the climb saved under his old name */ m.xp = c.xp; m.level = c.level; m.points = c.points; m.perks = c.perks || []; if(c.stats) m.stats = c.stats; if(c.gear) m.gear = c.gear; m.hurt = c.hurt || null; m.mark = c.mark || null; m.marks = Array.isArray(c.marks) ? c.marks : (c.mark ? [c.mark] : null); m.dead = !!c.dead; m.rolls = Array.isArray(c.rolls) ? c.rolls : []; m.tally = c.tally || null; m.taken = c.taken || null; }); }
+  S.crew.forEach(function(m){ var c = o[m.name] || (m.was && o[m.was]); if(!c) return;   /* RUN TWO __NO_MAN_WEARS_A_WOMANS_NAME__: a man renamed keeps the climb saved under his old name */ m.xp = c.xp; m.level = c.level; m.points = c.points; m.perks = c.perks || []; if(c.stats) m.stats = c.stats; if(c.gear) m.gear = c.gear; m.hurt = c.hurt || null; m.mark = c.mark || null; m.marks = Array.isArray(c.marks) ? c.marks : (c.mark ? [c.mark] : null); m.dead = !!c.dead; m.rolls = Array.isArray(c.rolls) ? c.rolls : []; m.tally = c.tally || null; m.taken = c.taken || null; m.thinBack = c.thinBack || null; if(c.stars && typeof c.stars === 'object') m.stars = c.stars; }); }
 /* the fight's recap hands each man his XP (COMBAT counts it the Battle Brothers way); he climbs here */
 function afterFight(rows){
   var ups = [];
@@ -1608,8 +1608,8 @@ function dismiss(i, paid){
     payWas = po.pay; try{ var bp = upFind('__barPaintRead'); if(typeof bp === 'function') bp(); var pb = upFind('billPublish'); if(typeof pb === 'function') pb(); }catch(e){} }
   else if(po && window.BohemiaMood && BohemiaMood.hit){ try{ BohemiaMood.hit(S.crew.filter(function(x){ return x !== m && !x.dead && !x.main; }).map(function(x){ return { name: x.name, main: false }; }),
     BohemiaBook.table().payoff_skipped_mood, BohemiaBook.line('skipped_why', { first: BohemiaBook.first(m.name) }), S.today || null); }catch(e){} }
-  var back = [], kept = [], keptGear = {}, at = order().indexOf(i);
-  gearOf(m).forEach(function(g){ if(S.bag.length < BAG_SLOTS){ if(g.it.keep == null) g.it.keep = true; S.bag.push(g.it); back.push(g.it); } else { kept.push(g.it); keptGear[g.slot] = g.it; } m.gear[g.slot] = null; });
+  var back = [], kept = [], keptGear = {}, stashed = {}, at = order().indexOf(i);
+  gearOf(m).forEach(function(g){ if(S.bag.length < BAG_SLOTS){ try{ stashed[g.slot] = JSON.parse(JSON.stringify(g.it)); }catch(e){} if(g.it.keep == null) g.it.keep = true; S.bag.push(g.it); back.push(g.it); } else { kept.push(g.it); keptGear[g.slot] = g.it; } m.gear[g.slot] = null; });   /* EXACT ONE 12/17 (rule 670(h)): stashed, each piece as he wore it, so the take-back puts it back on him (engine/bohemia_shelter_line.js fromStash) */
   /* ==== CREW TWO 12/16 __HE_IS_KEPT__ (VAMILY rule 670(c)(f), engine/bohemia_shelter_line.js): MEASURED, his record went on this screen's
      next save (saveClimb writes only the men here) and his hire's row in the lock's scrub, so a man let go could never come back whole.
      Now his whole record rides on his let-go row (what he walked off in, his level, perks, numbers, wounds) and the town nearest the
@@ -1617,7 +1617,7 @@ function dismiss(i, paid){
   var keptRec = null, shelterTown = null;
   try{ keptRec = JSON.parse(JSON.stringify({ name: m.name, look: m.look || null, bgId: m.bgId || null, background: m.background || null, level: m.level | 0 || 1, xp: m.xp | 0, points: m.points | 0,
     perks: (m.perks || []).slice(), stats: m.stats || null, stars: m.stars || null, trait: m.trait || null, traits: m.traits || null, gear: keptGear, hurt: m.hurt || null,
-    mark: m.mark || null, marks: m.marks || null, rolls: m.rolls || [], tally: m.tally || null, hired: !!m.hired, woman: !!m.woman, sex: m.sex || null })); }catch(e){ keptRec = null; }
+    mark: m.mark || null, marks: m.marks || null, rolls: m.rolls || [], tally: m.tally || null, hired: !!m.hired, woman: !!m.woman, sex: m.sex || null, stashed: stashed, taken: m.taken || null })); }catch(e){ keptRec = null; }
   try{ var stp = upFind('startTownPick'), st0 = typeof stp === 'function' ? stp() : null; shelterTown = st0 && st0.name ? String(st0.name) : null; }catch(e){ shelterTown = null; }
   var letDay = S.today || null; try{ if(window.BohemiaShelter && BohemiaShelter.today) letDay = BohemiaShelter.today(S.today) || letDay; }catch(e){}   /* the map's own day, the one the line counts by */
   /* ==== end __HE_IS_KEPT__ (the write is below, in the one write) ==== */
@@ -1742,6 +1742,25 @@ function levelsBack(){
 }
 function levelsMarked(){ var B = window.BohemiaShelter; if(!B || !B.markTaken) return; S.crew.forEach(function(m){ if(m && m.hired && m.taken) B.markTaken(m.name, m.taken, m.stars); }); }
 /* ==== end __HIS_LEVELS_BACK__ ==== */
+/* ==== EXACT ONE 12/17 __THE_HUNGER_GIVEN_BACK__ (VAMILY rule 670(h), ask row 1324; Paolo 12/17: 'Why cant their stats stay exactly the
+   same??? Moving forward man wtf'). A man BUILD 12/16q to 12/17a took back from a shelter line came back a point of health and of
+   endurance lighter a night he waited (six at most). Every load, after his record is read: such a man (his hire row says back, his
+   record rode in it, and no backFrom: the take-back before this build) gets the drop back ONCE on the numbers he has now
+   (engine/bohemia_shelter_line.js thinOwed: the purse's line, a copy of him from before he left, else his nights from his last fight);
+   the mark rides in his record (thinBack) and then his hire row (markThinBack, its numbers made whole), so it never runs twice.
+   window.__THIN_BACK: what was given, for the gate (gates/he_comes_back_exactly_gate.js) ==== */
+function thinsBack(){
+  var B = window.BohemiaShelter, paid = []; if(!B || !B.thinOwed) return 0;
+  var hired = []; try{ hired = JSON.parse(localStorage.getItem('bohemia.hired.v1') || '[]') || []; }catch(e){ hired = []; }
+  S.crew.forEach(function(m){ if(!m || !m.hired || m.dead || m.main) return;
+    var def = hired.filter(function(h){ return h && h.name === m.name; })[0]; if(!def) return;
+    var was = Object.assign({}, m.stats || {});
+    if(B.thinOwed(m, def)) paid.push({ name: m.name, from: was, to: Object.assign({}, m.stats), mark: m.thinBack }); });
+  if(paid.length) window.__THIN_BACK = { paid: paid, n: ((window.__THIN_BACK && window.__THIN_BACK.n) | 0) + paid.length, at: Date.now() };
+  return paid.length;
+}
+function thinsMarked(){ var B = window.BohemiaShelter; if(!B || !B.markThinBack) return; S.crew.forEach(function(m){ if(m && m.hired && m.thinBack) B.markThinBack(m.name, m.thinBack); }); }
+/* ==== end __THE_HUNGER_GIVEN_BACK__ ==== */
 /* __THE_SPOILS__ (RUN TWO [the end of the fight, the loot, the stash], 10/24): a man comes in at the level his origin or the post
    gave him, with that level's XP and the perk points it earned unspent (Battle Brothers' recruits: a level a point to 11), so
    the spoils' LEVEL UP and this screen's climb agree; measured, manOf dealt every man level 1 and the fight a level-3 man.
@@ -1798,7 +1817,7 @@ function open(o){
          engine/bohemia_shelter_line.js takeBack), laid on him while this screen's own record has none of him (its save then keeps it) */
       if(def.climb && typeof def.climb === 'object' && !(window.__PLANT_SHELTER_NO_RECORD || (function(){ try{ return window.top.__PLANT_SHELTER_NO_RECORD; }catch(e){ return false; } })())){ var cb0 = {};   /* the gate's plant (gates/the_shelter_line_gate.js P1): his record never laid back on */ try{ cb0 = JSON.parse(localStorage.getItem(CKEY) || '{}') || {}; }catch(e){}
         if(!cb0[def.name]){ var dc = def.climb; if(dc.level) m.level = dc.level | 0; if(dc.xp != null) m.xp = dc.xp; m.points = dc.points | 0; m.perks = Array.isArray(dc.perks) ? dc.perks.slice() : [];
-          if(dc.stats) m.stats = dc.stats; if(dc.gear){ ['main','off','body','head','bag1','bag2','belt'].forEach(function(sl){ if(dc.gear[sl]) m.gear[sl] = dc.gear[sl]; }); }
+          if(dc.stats) m.stats = dc.stats; if(dc.gear){ ['main','off','body','head','bag1','bag2','belt'].forEach(function(sl){ m.gear[sl] = dc.gear[sl] || null; }); }   /* EXACT ONE 12/17 (rule 670(h)): every slot as his record says, an empty one empty (MEASURED: the knife his hire row held at the post filled his empty hand from nothing) */
           m.hurt = dc.hurt || null; m.mark = dc.mark || null; m.marks = dc.marks || null; m.rolls = Array.isArray(dc.rolls) ? dc.rolls.slice() : []; m.tally = dc.tally || null; m.back = def.back || true; } }
       S.crew.push(m); }); }catch(e){}
   /* __WHO_YOU_HIRE_FIGHTS__: a man who walked (or was let go) is not on this screen */
@@ -1809,7 +1828,7 @@ function open(o){
   var f = o.formation; if(!f){ try{ f = JSON.parse(localStorage.getItem(FKEY)||'null'); }catch(e){} }
   if(f && f.front && f.front.length === N && f.back && f.back.length === N && [].concat(f.front, f.back).every(function(i){ return i == null || S.crew[i]; })){ S.front = f.front.slice(); S.back = f.back.slice(); }
   else defaultForm();
-  loadClimb(); levelsBack(); shopWore(); benchHurt(); twoHandsKept();
+  loadClimb(); levelsBack(); thinsBack(); shopWore(); benchHurt(); twoHandsKept();
   /* a man who joined since the line was set takes the first empty slot, front first */
   S.crew.forEach(function(m, i){ if(laid(m) || m.dead || S.front.indexOf(i) >= 0 || S.back.indexOf(i) >= 0) return;   /* never a laid-up or dead man (he stood in the line AND the laid-up strip, measured 10/18) */
     var j = S.front.indexOf(null); if(j >= 0){ S.front[j] = i; return; } j = S.back.indexOf(null); if(j >= 0) S.back[j] = i; });
@@ -1831,6 +1850,7 @@ function open(o){
   if(o.select){ var si = S.crew.findIndex(function(m){ return m.name === o.select; }); if(si >= 0){ if(o.slot) S.lit = {man:o.select, slot:o.slot}; choose(si); if(o.say) say(o.say); } }   /* __THE_SPOILS__: open on the man he tapped */   /* __THE_DOG_HE_CAN_FIND__: the buy's man, his belt lit, the line saying it */
   if(!held) keep();   /* __WHO_YOU_HIRE_FIGHTS__: the screen he sees is the company the fight gets, from the first look */
   if(!held) levelsMarked();   /* STATS BACK ONE: his hire row marked only once his record holds the paid levels (one write, then the mark) */
+  if(!held) thinsMarked();   /* EXACT ONE: the same order: his record holds the hunger given back, then his hire row is marked */
   if(Array.isArray(o.fight)) afterFight(o.fight);
   try{ campSoon(); }catch(e){}   /* __THEIR_CAMP_BEHIND__ */
 }
@@ -2257,7 +2277,7 @@ var campDraw0 = draw; draw = function(){ campDraw0(); try{ if(CAMPBG.c && CAMPBG
 function campFigureShow(){ var f = campFigure(); if(f) f.dataset.inCamp = campFigureOn() ? '1' : '0'; }
 window.addEventListener('resize', function(){ try{ if(CAMPBG.c && CAMPBG.fight) setTimeout(function(){ try{ campFightShade(); }catch(e){} }, 60); if(CAMPBG.c && CAMPBG.base){ var dpr = Math.min(2, window.devicePixelRatio || 1); CAMPBG.c.width = Math.round(innerWidth * dpr); CAMPBG.c.height = Math.round(innerHeight * dpr); CAMPBG.dpr = dpr; campAim(true); campFloor(); campPaint(); } }catch(e){} });
 /* ==== end __THE_CREW_SEES_THE_CAMP__ ==== */
-window.BohemiaRosterScreen = {open:open, state:S, held:HELD, camp:CAMPBG, cam:CAM, campMenOnGlass:campMenOnGlass, campManAtPoint:campManAtPoint, campTapOpen:function(x, y){ return campTapOpen(document.elementFromPoint(x, y)); }, campTarget:campTarget, campSpot:campSpot, campLampAt:campLampAt, campWords:campWords, campPick:campPick, formation:formation, afterFight:afterFight, company:company, dayPassed:dayPassed, dismiss:dismiss, choose:choose, step:step, cancel:cancel, order:order};
+window.BohemiaRosterScreen = {open:open, state:S, held:HELD, camp:CAMPBG, cam:CAM, campMenOnGlass:campMenOnGlass, campManAtPoint:campManAtPoint, campTapOpen:function(x, y){ return campTapOpen(document.elementFromPoint(x, y)); }, campTarget:campTarget, campSpot:campSpot, campLampAt:campLampAt, campWords:campWords, campPick:campPick, formation:formation, afterFight:afterFight, company:company, dayPassed:dayPassed, dismiss:dismiss, choose:choose, step:step, cancel:cancel, order:order, keep:keep};
 window.addEventListener('message', function(e){ var d = e.data||{}; if(d.type === 'BOHEMIA_ROSTER_OPEN'){ S.doorSpoke = true; open(d); } if(d.type === 'BOHEMIA_FIGHT_OVER' && Array.isArray(d.crew)){ afterFight(d.crew); if(dogsFell(d.dogs)){ saveClimb(); draw(); } } if(d.type === 'BOHEMIA_DAY') dayPassed(d.days || 1); });
 document.getElementById('done').addEventListener('click', function(){ post('done', {formation:formation(), company:company()}); say('Back to it.'); });
 Promise.all([C.load(), window.BohemiaStats ? BohemiaStats.load() : null]).then(function(a){ S.rules = a && a[0] && a[0].rules; LOADED = true; open(S.pending || {}); }).catch(function(err){ say('The company did not load.'); });

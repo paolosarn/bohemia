@@ -6,9 +6,10 @@
    LINE_12_16_26.md).
 
    HEADLESS, the engine on a store of its own:
-     H1 a man let go with his record waits in his town's line: owes first_night + per_night a night, thinner by the night, capped
-     H2 takeBack: out of the let-go list, into the hired, his record riding in the hired row (level, xp, perks, his numbers less the nights)
-     H3 the fault's man (an old let-go row, no record, within the window) is claimed fresh by the first town (owes 0, not thin), at the
+     H1 a man let go with his record waits in his town's line: owes first_night + per_night a night; NEVER THINNER (EXACT ONE 12/17, rule
+        670(h): the hunger is gone from the engine and the file)
+     H2 takeBack: out of the let-go list, into the hired, his record riding in the hired row (level, xp, perks, his numbers EXACTLY as he left)
+     H3 the fault's man (an old let-go row, no record, within the window) is claimed fresh by the first town (owes 0), at the
         level of the men who stood in most of his fights (the company book), his perks to pick again; one older than the window: quietly gone
      H4 a man the road or the bill walked (why 'road', 'deserted') is in no line
      H5 night(): past gone_after_nights he leaves, the feed's line says where, once, never again; a man taken back never leaves
@@ -51,23 +52,23 @@ function headless() {
   put('bohemia.book.v1', { men: {}, fought: [{ d: 30, n: ['YOU', 'TOMAS REYES', 'ANA', 'BO'] }, { d: 40, n: ['YOU', 'TOMAS REYES', 'ANA', 'BO', 'CY'] }] });
   put('bohemia.climb.v1', { ANA: { level: 7 }, BO: { level: 5 }, CY: { level: 2 } });
   const hj = S.here('HENDERSON', 52)[0] || {};
-  const per = R.owe.per_night, fst = R.owe.first_night, most = R.hunger.most;
-  ok('H1 a man let go waits in his town\'s line, owes first + per night, thinner by the night', hj.name === 'JOE' && hj.nights === 4 && hj.owes === fst + per * 4 && hj.thin.hp === -Math.min(most, 4 * R.hunger.per_night.hp) && !hj.fresh, JSON.stringify(hj));
-  ok('H1 the thinning stops at its most', S.thin({ line: { since: 0 } }, 40).hp === -most && S.thin({ line: { since: 0 } }, 40).fatigue === -most);
+  const per = R.owe.per_night, fst = R.owe.first_night;
+  ok('H1 a man let go waits in his town\'s line, owes first + per night, never thinner (rule 670(h))', hj.name === 'JOE' && hj.nights === 4 && hj.owes === fst + per * 4 && !('thin' in hj) && !hj.fresh, JSON.stringify(hj));
+  ok('H1 the thinning is gone: no hunger in the engine, its copies or the file, no thin()', typeof S.thin === 'undefined' && !R.hunger && !J.hunger && !J.words.thin && !R.words.thin);
   const n = S.claim('BOULDER CITY', 52), bc = S.here('BOULDER CITY', 52), tr = bc.find(x => x.name === 'TOMAS REYES'), w1 = get('bohemia.walked.v1');
-  ok('H3 the fault\'s man claimed fresh by the first town: owes nothing, not thin', !!tr && tr.fresh && tr.owes === 0 && tr.thin.hp === 0 && tr.fault, JSON.stringify(tr));
+  ok('H3 the fault\'s man claimed fresh by the first town: owes nothing', !!tr && tr.fresh && tr.owes === 0 && !('thin' in tr) && tr.fault, JSON.stringify(tr));
   ok('H3 at the level of the men who stood in most of his fights (ANA 7, BO 5: median 5; CY in one of two: not counted)', !!tr && tr.level === 5, tr && tr.level);
   ok('H3 a man let go before the window is quietly gone', (w1.find(w => w.name === 'OLD TIMER').line || {}).gone === 52 && (w1.find(w => w.name === 'OLD TIMER').line || {}).quiet === true);
   ok('H4 the road\'s and the bill\'s men are in no line', !bc.some(x => /RUNNER|ROADMAN/.test(x.name)) && !w1.find(w => w.name === 'RUNNER').line && !w1.find(w => w.name === 'ROADMAN').line);
   const tb = S.takeBack('JOE', 52), w2 = get('bohemia.walked.v1'), h2 = get('bohemia.hired.v1') || [];
   ok('H2 takeBack: out of the let-go list, into the hired, his record in the hired row', !!tb && !w2.some(w => w.name === 'JOE') && h2.some(h => h.name === 'JOE' && h.climb && h.climb.level === 6 && h.climb.xp === 3200 && h.climb.perks[0] === 'dodge'), JSON.stringify(tb && tb.def).slice(0, 200));
-  ok('H2 his numbers less his nights, what he owed said', !!tb && tb.def.stats.hp === 60 + tb.thin.hp && tb.def.stats.fatigue === 100 + tb.thin.fatigue && tb.owes === fst + per * 4 && /back with you/.test(tb.words), tb && JSON.stringify([tb.def.stats, tb.words]));
+  ok('H2 his numbers exactly as he left after 4 nights (rule 670(h)), what he owed said', !!tb && tb.def.stats.hp === 60 && tb.def.stats.fatigue === 100 && tb.def.stats.resolve === 40 && tb.def.climb.stats.hp === 60 && tb.owes === fst + per * 4 && tb.nights === 4 && /back with you/.test(tb.words), tb && JSON.stringify([tb.def.stats, tb.words]));
   const tt = S.takeBack('TOMAS REYES', 52);
   ok('H3 the fault\'s man comes back at that level, his perk points to pick again (no perks carried)', !!tt && tt.def.level === 5 && !tt.def.climb && !tt.def.perks && tt.owes === 0, JSON.stringify(tt && tt.def));
   put('bohemia.walked.v1', [{ name: 'LEFTY', dismissed: true, day: 10, why: 'let go', kept, line: { town: 'HENDERSON', since: 10 } }]);
   const early = S.night(10 + R.gone_after_nights), late = S.night(11 + R.gone_after_nights), again = S.night(30 + R.gone_after_nights);
   ok('H5 past his nights he leaves, the feed says where, once', early.length === 0 && late.length === 1 && /LEFTY left the line at (the )?HENDERSON/.test(late[0].line) && again.length === 0 && S.here('HENDERSON', 11 + R.gone_after_nights).length === 0, JSON.stringify(late));
-  ok('H6 the engine reads the file: numbers and every word', R.gone_after_nights === J.gone_after_nights && R.fault_window_days === J.fault_window_days && R.owe.per_night === J.owe.per_night && R.hunger.most === J.hunger.most && Object.keys(J.words).every(k => JSON.stringify(R.words[k]) === JSON.stringify(J.words[k])));
+  ok('H6 the engine reads the file: numbers and every word', R.gone_after_nights === J.gone_after_nights && R.fault_window_days === J.fault_window_days && R.owe.per_night === J.owe.per_night && R.owe.first_night === J.owe.first_night && Object.keys(J.words).every(k => JSON.stringify(R.words[k]) === JSON.stringify(J.words[k])));
   delete global.localStorage;
 }
 
