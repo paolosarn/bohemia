@@ -23,6 +23,11 @@ BUILT 12/17b, NOT YET SEEN BY HIM: HE COMES BACK EXACTLY.
   HIM (A3, L4), HIS STATS COME BACK (H4).
 - Pictures (looked at, three glasses): records/target/exact_one/ (the crew screen after the take-back, the hall's card).
 - Record: records/BOHEMIA_EXACT_ONE_HE_COMES_BACK_EXACTLY_12_17_26.md.
+- Phone (rule 668), after the build, twice: MAP standing 20.6 then 22.5, dragged 10.2 then 11.4; FIGHT on AUTO 9.5 then 11.1 (the hourly
+  before: 19.5, 9, 9.7). No per-frame code.
+- Deploy: pages run for 0a7955790 SUCCESS 07:21 UTC.
+- Reds seen, not mine (the same on main's files): ONE COMPANY, A MAN LET GO IS GONE 2 (O3 let go at camp), DERIVED FRESHNESS 1, GATE
+  REGISTRY 1 (the teratorn file).
 
 NOT REPAIRED, on purpose: a knife an old take-back put on an empty hand from his hire row stays on him (a piece he has, never a number
 lost). The hires on the coordinator's late-save seed carry no face, so the crew screen renames them on every open (the hire lock gives
