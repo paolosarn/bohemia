@@ -12671,7 +12671,7 @@ GATES = [
      "pressed open, upright, sideways and 1920x1080: L1 a level-11 man's numbers, the engine's replay; L2 level 11, 10 points; L3 his record "
      "and hire row marked, stars kept; L4 opened again, nothing moves; L5 nothing thrown. PLANTED: __PLANT_NO_LEVELS_BACK (H2, H5, live L1 "
      "red: the before picture), __PLANT_KEPT_TRIP_CHANGES (H4 red), __PLANT_LEVELS_TWICE (H5 red). About 10 min", True),
-    ('HE COMES BACK EXACTLY', ['node', 'gates/he_comes_back_exactly_gate.js'],
+    ('HE COMES BACK EXACTLY', ['node', 'gates/he_comes_back_exactly_gate.js', 'phone_portrait'],
      "EXACT ONE 12/17, VAMILY rule 670(h), ask row 1324 (Paolo 12/17, after BUILD 12/17a rebuilt his fault veterans' numbers: 'Why cant "
      "their stats stay exactly the same??? Moving forward man wtf'); records/BOHEMIA_EXACT_ONE_HE_COMES_BACK_EXACTLY_12_17_26.md. Headless on "
      "engine/bohemia_shelter_line.js: E1 a kept man let go and taken back after 0, 1 and 9 nights from his own and another town's hall comes "
@@ -12683,7 +12683,7 @@ GATES = [
      "another hall with the stash full, 1920x1080 9 nights another hall: L1 every field the same; L2 opened again; L3 saved and opened "
      "again (CONTINUE); L4 nobody else moved; L5 no 'Thinner', 2 + 2 a night paid; L6 the stash; L7 nothing thrown; L8 the old save on "
      "the crew screen, once. PLANTED: __PLANT_KEPT_TRIP_CHANGES (E1 red), __PLANT_THIN_BACK (E1, E3, E5, live L1 red), __PLANT_THIN_TWICE "
-     "(E4 red). About 35 min", True),
+     "(E4 red). In the suite: headless, its plants and the phone upright live (COORDINATOR 12/17: the whole walk took over the 600 s cap and was killed red every run; the phone leg measured 356 s, 39/0); the sideways, laptop, old-save and live-plant legs run at ship with no argument. About 6 min", True),
     ('THE CAMP IS THE BLACK BALL', ['node', 'gates/the_camp_is_the_black_ball_gate.js'],
      "CREW TWO 12/16, VAMILY rule 670(a)(e), amends 468, ask rows 1312 and 1313 (Paolo 12/16: 'it's like Pool like for you to win like you "
      "gotta hit that black ball into the hole... they're not able to be attacked maybe until everyone else is killed and maybe that it works "
