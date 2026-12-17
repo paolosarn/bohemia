@@ -1,3 +1,12 @@
+STATS BACK ONE (stats-back-one): 12/17 LATEST -- block handoffs/STATS_BACK_ONE.md. Ask row 1321, a bug under VAMILY rule 670(c) (Paolo 12/17
+on GARRETT "HEADSMAN" GAINES back at LEVEL 11 with a level-one man's numbers: 'Bro, how could you do this to me? The guys don't come back
+with their stats'). BUILD 12/17a - HIS NUMBERS COME BACK: the search first (the crew screen's record, the fight's hand-over, its bench, the
+bell's copies; a survivor comes back with exactly those numbers); nothing survived, every missing level-up rolled through the game's own
+level-up (engine/bohemia_roster.js levelUp + raise, his stars, his kind's plan), seeded by his name; the two veterans already on his crew
+are paid once on the crew screen's next load (marked in his record and hire row, his stars pinned), level and 10 points untouched.
+Garrett as on his phone: BLK 0, OFF 51, HP 59, AVD 1 -> BLK 17, OFF 86, HP 80, AVD 19 on three glasses (records/target/stats_back_one/).
+Gate HIS STATS COME BACK 38/0 (three planted reds); THE SHELTER LINE and ANY HALL SENDS FOR HIM headless 11/0 each. TAB: RUN (the crew screen).
+
 CREW THREE (crew-three): 12/16 LATEST -- block handoffs/CREW_THREE.md. VAMILY rule 670(g), ask row 1320 (Paolo 12/16: 'At any
 settlement i dont remember the settlement i kicked them nearby idk'). BUILD 12/16s - ANY HALL SENDS FOR HIM: every town's hall lists
 every man he let go who is still waiting (face, LEVEL · NIGHTS · the town whose line he waits in, as the map plate says it, HERE for its

@@ -483,10 +483,10 @@ function esc(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c
 function saveBag(){ try{ localStorage.setItem(BAGKEY, JSON.stringify(S.bag)); }catch(e){} post('bag', {bag:S.bag.slice()}); }
 /* CLIMBING: what each man has earned, kept by name until the game's save holds it */
 var CKEY = 'bohemia.climb.v1';
-function saveClimb(){ var o = {}; S.crew.forEach(function(m){ o[m.name] = {xp:m.xp, level:m.level, points:m.points||0, perks:m.perks.slice(), stats:m.stats, gear:m.gear, hurt:m.hurt||null, mark:m.mark||null, marks:m.marks||null, dead:!!m.dead, rolls:m.rolls||[], tally:m.tally||null}; });   /* WORDS rule 316: his career tally rides in his own record */
+function saveClimb(){ var o = {}; S.crew.forEach(function(m){ o[m.name] = {xp:m.xp, level:m.level, points:m.points||0, perks:m.perks.slice(), stats:m.stats, gear:m.gear, hurt:m.hurt||null, mark:m.mark||null, marks:m.marks||null, dead:!!m.dead, rolls:m.rolls||[], tally:m.tally||null, taken:m.taken||undefined}; });   /* WORDS rule 316: his career tally rides in his own record */   /* STATS BACK ONE (ask row 1321): taken, his missing level-ups paid once (engine/bohemia_shelter_line.js owedLevels) */
   try{ localStorage.setItem(CKEY, JSON.stringify(o)); }catch(e){} handOver(); }   /* __WHO_YOU_HIRE_FIGHTS__: what he wears is the fight's too */
 function loadClimb(){ var o = {}; try{ o = JSON.parse(localStorage.getItem(CKEY)||'{}') || {}; }catch(e){}
-  S.crew.forEach(function(m){ var c = o[m.name] || (m.was && o[m.was]); if(!c) return;   /* RUN TWO __NO_MAN_WEARS_A_WOMANS_NAME__: a man renamed keeps the climb saved under his old name */ m.xp = c.xp; m.level = c.level; m.points = c.points; m.perks = c.perks || []; if(c.stats) m.stats = c.stats; if(c.gear) m.gear = c.gear; m.hurt = c.hurt || null; m.mark = c.mark || null; m.marks = Array.isArray(c.marks) ? c.marks : (c.mark ? [c.mark] : null); m.dead = !!c.dead; m.rolls = Array.isArray(c.rolls) ? c.rolls : []; m.tally = c.tally || null; }); }
+  S.crew.forEach(function(m){ var c = o[m.name] || (m.was && o[m.was]); if(!c) return;   /* RUN TWO __NO_MAN_WEARS_A_WOMANS_NAME__: a man renamed keeps the climb saved under his old name */ m.xp = c.xp; m.level = c.level; m.points = c.points; m.perks = c.perks || []; if(c.stats) m.stats = c.stats; if(c.gear) m.gear = c.gear; m.hurt = c.hurt || null; m.mark = c.mark || null; m.marks = Array.isArray(c.marks) ? c.marks : (c.mark ? [c.mark] : null); m.dead = !!c.dead; m.rolls = Array.isArray(c.rolls) ? c.rolls : []; m.tally = c.tally || null; m.taken = c.taken || null; }); }
 /* the fight's recap hands each man his XP (COMBAT counts it the Battle Brothers way); he climbs here */
 function afterFight(rows){
   var ups = [];
@@ -1723,6 +1723,25 @@ function shopWore(){
   return L.length;
 }
 var LOADED = false;
+/* ==== STATS BACK ONE 12/17 __HIS_LEVELS_BACK__ (ask row 1321, a bug under rule 670(c); Paolo 12/17 on GARRETT "HEADSMAN" GAINES back at
+   LEVEL 11 with BLK 0, OFF 51, HP 59: 'Bro, how could you do this to me? The guys don't come back with their stats'). MEASURED: a man back
+   from the fault's line came with his level and his perk points and no numbers (his hire row carried none), so this screen rolled him a
+   level-one body and kept it. NOW, every load, after his record is read: a man back from the fault's line (his hire row says back, no
+   record rode in it) is paid every level-up he is missing ONCE, the game's own roll on his stars (engine/bohemia_shelter_line.js
+   owedLevels, through engine/bohemia_roster.js levelUp and raise); the mark rides in his record (taken) and then his hire row, so it never
+   runs twice; his level and his perk points stay. window.__LEVELS_BACK: what was paid, for the gate (gates/his_stats_come_back_gate.js) */
+function levelsBack(){
+  var B = window.BohemiaShelter, paid = []; if(!B || !B.owedLevels) return 0;
+  var hired = []; try{ hired = JSON.parse(localStorage.getItem('bohemia.hired.v1') || '[]') || []; }catch(e){ hired = []; }
+  S.crew.forEach(function(m){ if(!m || !m.hired || m.dead || m.main) return;
+    var def = hired.filter(function(h){ return h && h.name === m.name; })[0]; if(!def) return;
+    var was = Object.assign({}, m.stats || {});
+    if(B.owedLevels(m, def)) paid.push({ name: m.name, level: m.level, from: was, to: Object.assign({}, m.stats), taken: m.taken }); });
+  if(paid.length) window.__LEVELS_BACK = { paid: paid, n: ((window.__LEVELS_BACK && window.__LEVELS_BACK.n) | 0) + paid.length, at: Date.now() };
+  return paid.length;
+}
+function levelsMarked(){ var B = window.BohemiaShelter; if(!B || !B.markTaken) return; S.crew.forEach(function(m){ if(m && m.hired && m.taken) B.markTaken(m.name, m.taken, m.stars); }); }
+/* ==== end __HIS_LEVELS_BACK__ ==== */
 /* __THE_SPOILS__ (RUN TWO [the end of the fight, the loot, the stash], 10/24): a man comes in at the level his origin or the post
    gave him, with that level's XP and the perk points it earned unspent (Battle Brothers' recruits: a level a point to 11), so
    the spoils' LEVEL UP and this screen's climb agree; measured, manOf dealt every man level 1 and the fight a level-3 man.
@@ -1790,7 +1809,7 @@ function open(o){
   var f = o.formation; if(!f){ try{ f = JSON.parse(localStorage.getItem(FKEY)||'null'); }catch(e){} }
   if(f && f.front && f.front.length === N && f.back && f.back.length === N && [].concat(f.front, f.back).every(function(i){ return i == null || S.crew[i]; })){ S.front = f.front.slice(); S.back = f.back.slice(); }
   else defaultForm();
-  loadClimb(); shopWore(); benchHurt(); twoHandsKept();
+  loadClimb(); levelsBack(); shopWore(); benchHurt(); twoHandsKept();
   /* a man who joined since the line was set takes the first empty slot, front first */
   S.crew.forEach(function(m, i){ if(laid(m) || m.dead || S.front.indexOf(i) >= 0 || S.back.indexOf(i) >= 0) return;   /* never a laid-up or dead man (he stood in the line AND the laid-up strip, measured 10/18) */
     var j = S.front.indexOf(null); if(j >= 0){ S.front[j] = i; return; } j = S.back.indexOf(null); if(j >= 0) S.back[j] = i; });
@@ -1811,6 +1830,7 @@ function open(o){
   if(!held){ afterTheFights(); healToToday(); if(syncCondition()) draw(); }   /* CAMP rule 234: the one clock for a wound */
   if(o.select){ var si = S.crew.findIndex(function(m){ return m.name === o.select; }); if(si >= 0){ if(o.slot) S.lit = {man:o.select, slot:o.slot}; choose(si); if(o.say) say(o.say); } }   /* __THE_SPOILS__: open on the man he tapped */   /* __THE_DOG_HE_CAN_FIND__: the buy's man, his belt lit, the line saying it */
   if(!held) keep();   /* __WHO_YOU_HIRE_FIGHTS__: the screen he sees is the company the fight gets, from the first look */
+  if(!held) levelsMarked();   /* STATS BACK ONE: his hire row marked only once his record holds the paid levels (one write, then the mark) */
   if(Array.isArray(o.fight)) afterFight(o.fight);
   try{ campSoon(); }catch(e){}   /* __THEIR_CAMP_BEHIND__ */
 }

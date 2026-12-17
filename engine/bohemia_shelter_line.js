@@ -113,6 +113,89 @@
   function levelOf(w) { var k = w.kept || {}, h = w.hiredRow || {}, f = lastFight(w.name) || {}, m = (!k.level && !f.level) ? mateLevel(w.name) : null;
     return (k.level | 0) || (f.level | 0) || (m && m.level | 0) || (h.level | 0) || 1; }
 
+  /* ==== STATS BACK ONE 12/17 (ask row 1321, a bug under rule 670(c); Paolo 12/17 on GARRETT "HEADSMAN" GAINES back at LEVEL 11 with
+     BLK 0, OFF 51, HP 59, MRK 33, AVD 1, NRV 32: 'Bro, how could you do this to me? The guys don't come back with their stats').
+     MEASURED (records/BOHEMIA_STATS_BACK_ONE_HIS_NUMBERS_COME_BACK_12_17_26.md): rebuild() gave the fault's man his LEVEL (levelOf) and
+     his last fight's perks, and nothing else of him: no stats rode in his hire, so the crew screen rolled him a level-one body
+     (manOf) under a level-11 label, ten level-ups of numbers missing. NOW, in this order:
+       found(name)      THE SEARCH: every key the game writes a man's numbers into by his name (the crew screen's record
+                        bohemia.climb.v1, the fight's hand-over bohemia.company.v1, its bench bohemia.company.line.v1, and the copies
+                        of both the bell keeps in bohemia.fight.start.v1); the highest level wins. Found: he comes back with exactly
+                        those numbers (never their gear: the old let-go put what he wore in the stash, so it would be his twice).
+                        bohemia.lastgame.v1 is never read: NEW GAME's copy is another company, a man of his name there is not him.
+       levelsTaken()    NOTHING SURVIVED: every level-up he is missing (2 to his level) rolled through THE GAME'S OWN level-up,
+                        engine/bohemia_roster.js levelUp (each of the eight on his star column, rules.json stat_gains_by_stars) and
+                        raise (per_level.attributes_raised of them, four), the four his kind's plan names (the roster's ceiling, the
+                        hall's calculator: the better of melee and gun on his stars, the origin door's 'levels taken' way), seeded by
+                        his name so a reload never changes him.
+       owedLevels()     A MAN ALREADY TAKEN BACK (his two veterans before this build): on the crew screen's load, a man back from the
+                        fault's line (his hire row says back, and no record rode in it) is paid his missing level-ups ONCE on the
+                        numbers he has now; the mark (taken) rides in his crew-screen record and his hire row, so it never runs
+                        twice; his level and his perk points are never touched. ==== */
+  var STATS8 = ['hp', 'fatigue', 'resolve', 'initiative', 'melee_skill', 'ranged_skill', 'melee_defense', 'ranged_defense'];
+  function wholeStats(s) { return !!(s && typeof s === 'object' && STATS8.every(function (k) { return typeof s[k] === 'number' && isFinite(s[k]); })); }
+  function glob(n) { try { if (root[n] != null) return root[n]; } catch (e) {} try { return typeof globalThis !== 'undefined' ? globalThis[n] : undefined; } catch (e) { return undefined; } }   /* a page's window, or a checker's global */
+  function rosterOf() { try { var C = glob('BohemiaRoster'); return C && C.data && C.data.xp && typeof C.levelUp === 'function' && typeof C.raise === 'function' && typeof C.ceiling === 'function' ? C : null; } catch (e) { return null; } }
+  function parse(v) { try { return typeof v === 'string' ? JSON.parse(v) : v; } catch (e) { return null; } }
+  function found(name) {
+    var K = up(name), got = [];
+    var one = function (rec, from) {
+      if (!rec || typeof rec !== 'object' || rec.dead || !wholeStats(rec.stats)) return;
+      var r = { level: Math.max(1, rec.level | 0 || 1), xp: rec.xp == null ? null : rec.xp | 0, points: rec.points == null ? null : rec.points | 0, perks: Array.isArray(rec.perks) ? rec.perks.slice() : [],
+        stats: {}, hurt: rec.hurt || null, mark: rec.mark || null, marks: rec.marks || null, rolls: Array.isArray(rec.rolls) ? rec.rolls.slice() : [], tally: rec.tally || null, from: from };
+      STATS8.forEach(function (k) { r.stats[k] = rec.stats[k]; });
+      if (Array.isArray(rec.traits)) r.traits = rec.traits.slice();
+      got.push(r);
+    };
+    var climb = function (c, from) { c = parse(c); if (!c || typeof c !== 'object' || Array.isArray(c)) return; for (var n in c) if (up(n) === K) one(c[n], from); };
+    var hand = function (co, from) { co = parse(co); if (!Array.isArray(co)) return; co.forEach(function (m) { if (m && m.name && up(m.name) === K) one(m, from); }); };
+    var bench = function (l, from) { l = parse(l); if (!l || !Array.isArray(l.bench)) return; l.bench.forEach(function (b) { if (b && b.man && b.man.name && up(b.man.name) === K) one(b.man, from); }); };
+    climb(ls('bohemia.climb.v1', null), 'bohemia.climb.v1');
+    hand(ls('bohemia.company.v1', null), 'bohemia.company.v1');
+    bench(ls('bohemia.company.line.v1', null), 'bohemia.company.line.v1');
+    var fs = ls('bohemia.fight.start.v1', null), fk = fs && fs.keys;
+    if (fk && typeof fk === 'object') { climb(fk['bohemia.climb.v1'], 'bohemia.fight.start.v1 climb'); hand(fk['bohemia.company.v1'], 'bohemia.fight.start.v1 company'); bench(fk['bohemia.company.line.v1'], 'bohemia.fight.start.v1 bench'); }
+    if (!got.length) return null;
+    got.sort(function (a, b) { return (b.level - a.level) || ((b.xp | 0) - (a.xp | 0)); });
+    return got[0];
+  }
+  /* his missing level-ups, the game's own: man {stats, stars, level (the level his numbers stand at)}, to (his level), name (the seed).
+     Returns { stats, from, to, kind, plan, gains:[{stat: +n}...] } or null on a page without the roster's numbers (the crew screen then
+     pays them, owedLevels) */
+  function levelsTaken(man, to, name) {
+    var C = rosterOf(); if (!C || !man || !wholeStats(man.stats)) return null;
+    var from = Math.max(1, man.level | 0 || 1), st = {}, stars = {}, s;
+    to = to | 0; for (s in man.stats) st[s] = man.stats[s];
+    for (s in (man.stars || {})) stars[s] = man.stars[s] | 0;
+    var best = C.ceiling({ stats: st, stars: stars, level: from }), plan = (best && best.plan) || [];
+    var R = C.rngOf('shelter:levels:' + up(name)), m = { name: String(name || ''), level: from, points: 0, stars: stars, stats: st, perks: [], rolls: [] }, gains = [];
+    for (var l = from + 1; l <= to; l++) { C.levelUp(m, R); var got = C.raise(m, plan); if (!got) { m.rolls = []; break; } gains.push(got); }
+    return { stats: st, from: from, to: m.level, kind: best && best.kind, plan: plan.slice(), gains: gains };
+  }
+  function plantOn(n) { if (glob('__PLANT_' + n)) return true; try { return !!(root.top && root.top !== root && root.top['__PLANT_' + n]); } catch (e) { return false; } }
+  /* a hire row back from the fault's line: he came back with no record riding in it (a kept man always carries def.climb) */
+  function faultBack(def) { return !!(def && (def.fault || (def.back != null && def.back !== false && !def.climb)) && (def.level | 0) > 1); }
+  /* the crew screen's man m (his numbers as they stand, his stars) and his hire row def: his missing level-ups once; true when paid.
+     The caller saves (the crew screen's keep: m.taken rides in its record) and then marks the hire row (markTaken) */
+  function owedLevels(m, def) {
+    if (!m || !faultBack(def) || !wholeStats(m.stats)) return false;
+    if ((def.levelsTaken || m.taken) && !plantOn('LEVELS_TWICE')) return false;   /* the gate's plant (P3): the mark ignored */
+    if (plantOn('NO_LEVELS_BACK')) return false;   /* the gate's plant (P1): the levels never paid */
+    var at = Math.max(1, def.statsAt | 0 || 1);   /* the level his numbers stand at: his hire's when it rode in his row, else one (a rolled body) */
+    var r = levelsTaken({ stats: m.stats, stars: m.stars, level: at }, def.level | 0, m.name || def.name); if (!r) return false;
+    m.stats = r.stats; m.taken = { from: at, to: r.to, kind: r.kind || null, by: 'crew', day: today(0) || null };
+    return true;
+  }
+  /* the mark on his hire row, once; and the stars he was paid on (a hire row with none had the crew screen roll them by his place in
+     the line, so they could move when the line did): his stars from now */
+  function markTaken(name, taken, stars) {
+    var h = ls(HK, []), k = key(name), hit = false; if (!Array.isArray(h)) return false;
+    h.forEach(function (x) { if (x && x.name && key(x.name) === k && !x.levelsTaken) { x.levelsTaken = taken || { from: 1, to: x.level | 0 }; if (stars && typeof stars === 'object' && !x.stars) x.stars = JSON.parse(JSON.stringify(stars)); hit = true; } });
+    if (hit) put(HK, h);
+    return hit;
+  }
+  /* ==== end STATS BACK ONE's helpers (rebuild below uses them) ==== */
+
   /* the men with no town yet stand in this town's line */
   function claim(town, day) {
     if (!town) return 0; day = day | 0;
@@ -150,7 +233,8 @@
   }
   /* his hire again: his hire's row, his crew-screen record riding in it (the crew screen lays it on when the climb has none of him) */
   function rebuild(w, day, t) {
-    var k = w.kept || null, h = w.hiredRow || {}, def = {}, f = lastFight(w.name) || {};
+    var k = w.kept || null, h = w.hiredRow || {}, def = {}, f = lastFight(w.name) || {}, fd = null;
+    if (!k) { fd = found(w.name); if (fd) k = fd; }   /* STATS BACK ONE (ask row 1321): his real numbers, wherever they survived */
     for (var x in h) if (h[x] !== undefined) def[x] = h[x];
     def.name = String(w.name); def.look = w.look || (k && k.look) || h.look || null; def.back = day; def.dismissed = undefined;
     if (!def.hid) def.hid = 'h' + (Date.now ? Date.now().toString(36) : '0') + Math.random().toString(36).slice(2, 6);
@@ -159,11 +243,30 @@
       if (k.stats) { def.stats = {}; for (var s in k.stats) def.stats[s] = k.stats[s]; if (typeof def.stats.hp === 'number') def.stats.hp = Math.max(1, def.stats.hp + (t.hp | 0)); if (typeof def.stats.fatigue === 'number') def.stats.fatigue = Math.max(1, def.stats.fatigue + (t.fatigue | 0)); }
       if (k.stars) def.stars = k.stars; if (k.trait) def.trait = k.trait; if (Array.isArray(k.traits)) def.traits = k.traits.slice();
       def.level = k.level | 0 || def.level || 1; def.perks = undefined;   /* his perks ride in his record, never twice */
-      def.climb = { xp: k.xp, level: def.level, points: k.points | 0, perks: Array.isArray(k.perks) ? k.perks.slice() : [], stats: def.stats || k.stats || null, gear: k.gear || null,
+      var C0 = fd ? rosterOf() : null, kx = k.xp, kp = k.points | 0;
+      if (fd) {   /* found: the fight's hand-over keeps no XP and no points; his level's own, less the perks he holds (the roster's one count) */
+        def.found = fd.from;
+        if (kx == null && C0 && C0.xpFor) kx = C0.xpFor(def.level);
+        if (k.points == null) kp = C0 && C0.pointsAt ? Math.max(0, C0.pointsAt(def.level) - (k.perks || []).length) : 0;
+      }
+      def.climb = { xp: kx, level: def.level, points: kp, perks: Array.isArray(k.perks) ? k.perks.slice() : [], stats: def.stats || k.stats || null, gear: fd ? null : (k.gear || null),   /* found: never his gear (the old let-go stowed it: his twice) */
         hurt: k.hurt || null, mark: k.mark || null, marks: k.marks || null, rolls: Array.isArray(k.rolls) ? k.rolls.slice() : [], tally: k.tally || null };
+      if (plantOn('KEPT_TRIP_CHANGES') && def.climb.stats && typeof def.climb.stats.melee_skill === 'number') def.climb.stats.melee_skill += 1;   /* the gate's plant (P2): the trip changed a kept man's number */
     } else {   /* the fault's man: what survived of him, fresh */
-      def.level = levelOf(w);
+      def.level = levelOf(w); def.fault = true;
       if (Array.isArray(f.perks) && f.perks.length) def.perks = f.perks.slice();
+      /* STATS BACK ONE (ask row 1321): nothing of his numbers survived, so a real man of his level: his body (his hire's numbers, at his
+         hire's level; none kept, the roster rolls him one the way the crew screen would) and every level-up he is missing, the game's
+         own roll. A page without the roster's numbers leaves def.levelsTaken unset and the crew screen pays them (owedLevels) */
+      var C = rosterOf(), at = 1;
+      if (wholeStats(def.stats)) at = Math.max(1, h.level | 0 || 1);
+      else if (C && C.manOf && C.data.backgrounds && C.data.ours) { try { var body = C.manOf({ name: def.name, look: def.look, background: def.background }, 0); def.stats = body.stats; def.stars = def.stars || body.stars; } catch (e) {} }
+      if (wholeStats(def.stats)) def.statsAt = at;
+      var lt = wholeStats(def.stats) && def.level > at && !plantOn('NO_LEVELS_BACK') ? levelsTaken({ stats: def.stats, stars: def.stars, level: at }, def.level, def.name) : null;
+      if (lt) {
+        def.stats = lt.stats; def.levelsTaken = { from: at, to: lt.to, kind: lt.kind || null, by: 'shelter', day: day };
+        if (typeof def.stats.hp === 'number') def.stats.hp = Math.max(1, def.stats.hp + (t.hp | 0)); if (typeof def.stats.fatigue === 'number') def.stats.fatigue = Math.max(1, def.stats.fatigue + (t.fatigue | 0));   /* his hunger from the nights (none for the fault's: fresh) */
+      }
     }
     def.hired = true;
     return def;
@@ -203,7 +306,7 @@
     return fallback | 0;
   }
   function rules() { return R; }
-  var API = { mateLevel: mateLevel, today: today, claim: claim, here: here, all: all, townSay: townSay, owes: owes, thin: thin, takeBack: takeBack, night: night, rules: rules, nights: nights, lastFight: lastFight, READY: READY, words: function () { return R.words; }, fill: fill };
+  var API = { found: found, levelsTaken: levelsTaken, owedLevels: owedLevels, markTaken: markTaken, faultBack: faultBack, STATS8: STATS8, mateLevel: mateLevel, today: today, claim: claim, here: here, all: all, townSay: townSay, owes: owes, thin: thin, takeBack: takeBack, night: night, rules: rules, nights: nights, lastFight: lastFight, READY: READY, words: function () { return R.words; }, fill: fill };
   root.BohemiaShelter = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : this);
