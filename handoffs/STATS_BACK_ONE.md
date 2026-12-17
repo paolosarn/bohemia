@@ -24,6 +24,12 @@ BUILT 12/17a, NOT YET SEEN BY HIM: HIS NUMBERS COME BACK.
 - Gate: gates/his_stats_come_back_gate.js (HIS STATS COME BACK): headless H1 to H6, live L1 to L5 on three glasses, planted P1 (levels
   never paid: H2, H5, live L1 red), P2 (the trip changes a kept man's number: H4 red), P3 (the mark ignored: H5 red).
 - Record: records/BOHEMIA_STATS_BACK_ONE_HIS_NUMBERS_COME_BACK_12_17_26.md.
+- Phone (rule 668), tools/bohemia_coordinator_phone_fps.js upright at 4x, second run after the build: MAP standing 25.3, dragged 16.4;
+  FIGHT on AUTO 17.2 (the coordinator's last hourly before it: 21.1, 10.9, 11.4). No per-frame code; the repair runs once at the crew screen.
+- Deploy: pages run for 295186a8b SUCCESS 04:26 UTC.
+- Reds seen, not mine (each the same count on main's files): FOLLOWERS ARE EARNED 2, THE BAG IN HIS GAME 4 (plays the published
+  site), THE PERK TREE READS 3, THE ROSTER AND THE POSTS LOOK 7, THE SCREENS PAST THE PHONE 3, THE STAFF PUSH A CART 1 (C13), TWO SCREENS
+  FOR A MAN 1 (the door reaches the first town), DERIVED FRESHNESS 1 (the alpha drifts from tools/bohemia_city_chunk_tile_bank.py).
 
 NEXT: nothing owed on row 1321. If he wants to pick his veterans' missing raises himself (Battle Brothers' way, ten levels of picks),
 owedLevels could hand them as waiting rolls (m.rolls) instead of paying them; the default pays them on his kind's plan.
