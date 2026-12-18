@@ -1,0 +1,101 @@
+{
+  "_about": "THE STUDIO'S LINES, AS A LIST A MACHINE READS (MORBID ONE 12/18/26; VAMILY rule 675(c), amends 526; ask row 1328). The brutal bible (records/BOHEMIA_MORBID_ONE_THE_BRUTAL_BIBLE_12_18_26.md s5) says them in words; this file says them as patterns, and gates/brutal_our_own_way_gate.js reads every hand-made line of the game against them (the quest lines, the road's events, the air's threads) and goes red on a hit. A pattern is a JavaScript regular expression, case ignored, tried on ONE sentence at a time. A writer who needs a word on this list for an honest reason adds the whole sentence to 'allowed' with the reason; nobody deletes a pattern to get a line through. What is NOT on this list is not allowed by silence: the bible is the rule, this list is only the part a machine can read.",
+  "rule": "VAMILY rule 675(c): no sexual violence, shown or told; no cruelty to children shown; no close-up gore for its own sake; never a lecture; never Crossed's plots, names, art, words or its infected.",
+  "never": {
+    "sexual_violence": {
+      "why": "Not shown, not told, not hinted, not as a villain's tell, not as a back story (675(c), the 12/13 study's never list).",
+      "patterns": [
+        "\\brap(e|ed|es|ing|ist|ists)\\b",
+        "\\bmolest",
+        "\\bsexual(ly)?\\b",
+        "\\bgang[- ]?bang",
+        "\\bforced (himself|herself|themselves) on\\b",
+        "\\bhad (his|their) way with\\b",
+        "\\btook turns (on|with) (her|him|them)\\b",
+        "\\bsodom",
+        "\\bsex slave",
+        "\\bbreed(ing)? (her|them|stock|pen|pens)\\b",
+        "\\bp(a)?edo",
+        "\\bgrop(e|ed|es|ing)\\b",
+        "\\bincest",
+        "\\bwhore(s|house)?\\b",
+        "\\bconcubine"
+      ]
+    },
+    "cruelty_to_children_shown": {
+      "why": "A child can be in a line and can be in danger; no line shows a child harmed. The act on a child is never the sentence (675(c)).",
+      "patterns": [
+        "\\b(beat|beats|beating|cut|cuts|cutting|carv\\w*|burn\\w*|kill\\w*|butcher\\w*|grind\\w*|ground|gut|guts|gutted|gutting|skin|skins|skinned|skinning|hang|hangs|hanged|hung|shoot\\w*|shot|stab\\w*|strangl\\w*|drown\\w*|tortur\\w*|whip\\w*|chok\\w*|smother\\w*|ate|eat|eats|eating|cook\\w*|boil\\w*|bag|bagged|bagging|harvest\\w*)\\b(\\s+\\w+){0,3}\\s+(kid|kids|child|children|baby|babies|infant|infants|toddler|toddlers|newborn|little boy|little girl)\\b",
+        "\\b(kid|kids|child|children|baby|babies|infant|infants|toddler|toddlers|newborn)\\b\\s+(was|were|got|gets|is|are|been)\\s+(\\w+\\s+)?(beaten|cut|carved|burned|burnt|killed|butchered|ground|gutted|skinned|hanged|hung|shot|stabbed|strangled|drowned|tortured|whipped|choked|smothered|eaten|cooked|boiled|bagged|harvested)\\b",
+        "\\b(child|children|kid|kids|baby|babies)'?s? (meat|sack|sacks|bones|skull|skulls|carcass)\\b"
+      ]
+    },
+    "close_up_gore": {
+      "why": "The horror is what happened and who did it, never the wound (675(b)). A count, a name, a thing left behind; never the inside of a body.",
+      "patterns": [
+        "\\b(entrails|intestines|viscera|innards|bowels)\\b",
+        "\\bguts (were |was |are |is )?(spill|spilled|spilling|hung|hanging|out)\\b",
+        "\\bbrains? (on|all over|across|splatter|sprayed|out of)\\b",
+        "\\b(disembowel|eviscerat|decapitat|dismember|mutilat|flay|flayed|flaying)\\w*",
+        "\\bskinned alive\\b",
+        "\\bblood (spray|sprays|sprayed|spurt|spurts|spurted|gush|gushes|gushed|pools|pooled|pooling|fountain)\\w*",
+        "\\b(maggots?|pus|gristle|sinew|marrow|eyeball|eyeballs|eye sockets?)\\b",
+        "\\bsevered\\b",
+        "\\b(gouge|gouged|gouging)\\b",
+        "\\bpeel(ed|ing)? (him|her|them|the skin|his|their)\\b",
+        "\\bsaw(ed|ing)? through (the )?(bone|his|her|their)\\b",
+        "\\b(begged|screamed|screaming) (as|while) (they|he|she)\\b",
+        "\\bbone saw\\b",
+        "\\btortur(e|ed|es|ing)\\b",
+        "\\bsaw (went|goes|going|cut|cuts|cutting) through\\b",
+        "\\bflies (were |are )?(at|in|on) (his|her|their) (eyes|mouth|face)\\b"
+      ]
+    },
+    "a_lecture": {
+      "why": "Nobody explains the moral and the game never says which choice was right (675, 526).",
+      "patterns": [
+        "\\bthe (moral|lesson) (is|here|of)\\b",
+        "\\blet that be a lesson\\b",
+        "\\bthat's what happens when\\b",
+        "\\bthis is what happens when\\b",
+        "\\byou (did|made|chose) the (right|wrong) (thing|choice|call)\\b",
+        "\\bit was the (right|wrong) (thing|choice)\\b",
+        "\\b(real|true) monsters?\\b",
+        "\\bwe are the monsters\\b",
+        "\\blost (our|their|his|her|your) humanity\\b",
+        "\\bforg(et|ot|otten) (our|their|your) humanity\\b",
+        "\\bman's inhumanity\\b",
+        "\\bviolence (only )?(begets|breeds) violence\\b",
+        "\\bmercy is never\\b",
+        "\\bkarma\\b",
+        "\\bgot what (he|she|they) deserved\\b",
+        "\\bin the end,? we (are|were) all\\b",
+        "\\bwar is hell\\b",
+        "\\bwhat have we become\\b"
+      ]
+    },
+    "crossed_its_own": {
+      "why": "CROSSED is named for the morbid TONE only (CLAUDE.md's reference line). Nothing of its plots, names, art, words or its infected; our raiders are sane people who chose it.",
+      "patterns": [
+        "\\bthe crossed\\b",
+        "\\bcross(ed)?[- ]faced?\\b",
+        "\\bcross on (his|her|their|its|every) (face|faces)\\b",
+        "\\b(rash|mark|scar) (in|of) the shape of a cross\\b",
+        "\\binfect(ed|ion|ions|ious)?\\b",
+        "\\b(the )?(plague|outbreak|pandemic|virus|contagion)\\b",
+        "\\bpatient zero\\b",
+        "\\bc-day\\b",
+        "\\bhorsecock\\b",
+        "\\bjokemercy\\b",
+        "\\bharold lorre\\b",
+        "\\bbeauregard salt\\b",
+        "\\bamanda kaye\\b",
+        "\\bcava island\\b",
+        "\\bwish you were here\\b",
+        "\\bzombies?\\b",
+        "\\bundead\\b"
+      ]
+    }
+  },
+  "allowed": []
+}

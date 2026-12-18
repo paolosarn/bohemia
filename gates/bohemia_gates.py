@@ -12693,6 +12693,17 @@ GATES = [
      "line held; B6 a caravan's driver and trader, a camp's cook, their people behind their line; B7 30 caravan fights, 0 blows of his AUTO "
      "on them while a fighter of theirs stood; B8 every fight ends. PLANTED: __PLANT_BLACK_BALL_OFF (B3, B5 red), __PLANT_CAMP_TAKES_THE_CAP "
      "(B1 red). About 3 min", True),
+    ('BRUTAL, OUR OWN WAY', ['node', 'gates/brutal_our_own_way_gate.js'],
+     "MORBID ONE 12/18, VAMILY rule 675 (amends 526), ask row 1328 (Paolo 12/18: 'give us some more morbid inspired by the cross comic book "
+     "series brutal Bohemian style'; CROSSED named for the morbid tone only); records/BOHEMIA_MORBID_ONE_THE_BRUTAL_BIBLE_12_18_26.md and the "
+     "studio's lines as a list, gates/BOHEMIA_BRUTAL_LINES.json. Headless over records/target/BOHEMIA_QUEST_LINES.json (beats, answers, "
+     "steps, the story so far, posts, endings, the air), records/target/BOHEMIA_ROAD_EVENTS.json and the crises' road events: B1 the bible "
+     "stands and the list bites on its own bad examples; B2 no sentence is sexual violence, cruelty to a child shown, close-up gore, a "
+     "lecture or Crossed's own; B3 every line has a mouth with a portrait on the disk (a post: a person of the line or a username); B4 "
+     "draft:true everywhere; B5 MORBID ONE's rows: no exclamation mark, no new Spanglish (355), posts at most 120 (350); B6 every ending "
+     "of a main quest has an aftermath, a hard choice whose every option costs something real, six aftermath events on the road with a "
+     "consequence in the data, the air's three threads. PLANTED in memory: a sentence of each of the five kinds, a speaker with no face, a "
+     "line nobody says, a row with no draft tag, an exclamation mark, an ending with no aftermath: each red. About 2 s", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).
